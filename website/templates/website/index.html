@@ -24,7 +24,9 @@
   <link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
 
   {% for slide in hero_slides %}
+  {% if slide.media_type == "image" and slide.image %}
   <link rel="preload" as="image" href="{{ slide.image.url }}">
+  {% endif %}
   {% endfor %}
 
 </head>
@@ -99,12 +101,13 @@
   <header class="header" data-header>
     <div class="container">
 
-      <a href="#" class="logo">
+      <a href="{% url 'index' %}" class="logo brand-lockup" aria-label="Torque Tales home">
         {% if site.logo %}
-        <img src="{{ site.logo.url }}" width="160" height="50" alt="{{ site.site_name }} - Home">
+        <img src="{{ site.logo.url }}" width="76" height="76" class="site-logo-img" alt="{{ site.site_name }} - Home">
         {% else %}
-        <img src="{% static 'website/assets/images/logo.svg' %}" width="160" height="50" alt="{{ site.site_name }} - Home">
+        <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="76" height="76" class="site-logo-img" alt="{{ site.site_name }} - Home">
         {% endif %}
+        <span class="brand-name">Torque Tales</span>
       </a>
 
       <nav class="navbar" data-navbar>
@@ -113,12 +116,13 @@
           <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
         </button>
 
-        <a href="#" class="logo">
+        <a href="{% url 'index' %}" class="logo brand-lockup" aria-label="Torque Tales home">
           {% if site.logo %}
-          <img src="{{ site.logo.url }}" width="160" height="50" alt="{{ site.site_name }} - Home">
+          <img src="{{ site.logo.url }}" width="96" height="96" class="site-logo-img" alt="{{ site.site_name }} - Home">
           {% else %}
-          <img src="{% static 'website/assets/images/logo.svg' %}" width="160" height="50" alt="{{ site.site_name }} - Home">
+          <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="96" height="96" class="site-logo-img" alt="{{ site.site_name }} - Home">
           {% endif %}
+          <span class="brand-name">Torque Tales</span>
         </a>
 
         <ul class="navbar-list">
@@ -131,28 +135,35 @@
           </li>
 
           <li class="navbar-item">
-            <a href="#menu" class="navbar-link hover-underline">
+            <a href="{% url 'menu' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">Menus</span>
             </a>
           </li>
 
           <li class="navbar-item">
-            <a href="#about" class="navbar-link hover-underline">
+            <a href="{% url 'about' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">About Us</span>
             </a>
           </li>
 
           <li class="navbar-item">
-            <a href="#" class="navbar-link hover-underline">
+            <a href="{% url 'gallery' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
-              <span class="span">Our Chefs</span>
+              <span class="span">Gallery</span>
             </a>
           </li>
 
           <li class="navbar-item">
-            <a href="#reservation" class="navbar-link hover-underline">
+            <a href="{% url 'blog' %}" class="navbar-link hover-underline">
+              <div class="separator"></div>
+              <span class="span">Blog</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="{% url 'contact' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">Contact</span>
             </a>
@@ -213,7 +224,14 @@
           <li class="slider-item{% if forloop.first %} active{% endif %}" data-hero-slider-item>
 
             <div class="slider-bg">
+              {% if slide.media_type == "video" and slide.video %}
+              <video class="img-cover media-video" autoplay muted loop playsinline preload="metadata"
+                aria-label="{{ slide.title_line_1 }} {{ slide.title_line_2 }}">
+                <source src="{{ slide.video.url }}">
+              </video>
+              {% elif slide.image %}
               <img src="{{ slide.image.url }}" width="1880" height="950" alt="" class="img-cover">
+              {% endif %}
             </div>
 
             <p class="label-2 section-subtitle slider-reveal">{{ slide.subtitle }}</p>
@@ -271,7 +289,14 @@
 
                 <a href="#menu" class="has-before hover:shine">
                   <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
+                    {% if card.media_type == "video" and card.video %}
+                    <video class="img-cover media-video" autoplay muted loop playsinline preload="metadata"
+                      aria-label="{{ card.title }}">
+                      <source src="{{ card.video.url }}">
+                    </video>
+                    {% elif card.image %}
                     <img src="{{ card.image.url }}" width="285" height="336" loading="lazy" alt="{{ card.title }}" class="img-cover">
+                    {% endif %}
                   </figure>
                 </a>
 
@@ -279,7 +304,6 @@
                   <h3 class="title-4 card-title">
                     <a href="#menu">{{ card.title }}</a>
                   </h3>
-                  <a href="#menu" class="btn-text hover-underline label-2">{{ card.link_text }}</a>
                 </div>
 
               </div>
@@ -310,16 +334,16 @@
             <div class="contact-label">Book Through Call</div>
             <a href="tel:{{ about.call_phone_link }}" class="body-1 contact-number hover-underline">{{ about.call_phone }}</a>
 
-            <a href="#reservation" class="btn btn-primary">
-              <span class="text text-1">Read More</span>
-              <span class="text text-2" aria-hidden="true">Read More</span>
-            </a>
-
           </div>
 
           <figure class="about-banner">
 
-            {% if about.banner_image %}
+            {% if about.banner_media_type == "video" and about.banner_video %}
+            <video class="w-100 media-video about-media" autoplay muted loop playsinline preload="metadata"
+              aria-label="{{ about.title }}">
+              <source src="{{ about.banner_video.url }}">
+            </video>
+            {% elif about.banner_image %}
             <img src="{{ about.banner_image.url }}" width="570" height="570" loading="lazy" alt="about banner" class="w-100" data-parallax-item data-parallax-speed="1">
             {% endif %}
 
@@ -328,10 +352,6 @@
               <img src="{{ about.small_image.url }}" width="285" height="285" loading="lazy" alt="" class="w-100">
             </div>
             {% endif %}
-
-            <div class="abs-img abs-img-2 has-before">
-              <img src="{% static 'website/assets/images/badge-2.png' %}" width="133" height="134" loading="lazy" alt="">
-            </div>
 
           </figure>
 
@@ -347,7 +367,12 @@
       <section class="special-dish text-center" aria-labelledby="dish-label">
 
         <div class="special-dish-banner">
-          {% if special_dish.banner_image %}
+          {% if special_dish.media_type == "video" and special_dish.video %}
+          <video class="img-cover media-video" autoplay muted loop playsinline preload="metadata"
+            aria-label="{{ special_dish.title }}">
+            <source src="{{ special_dish.video.url }}">
+          </video>
+          {% elif special_dish.banner_image %}
           <img src="{{ special_dish.banner_image.url }}" width="940" height="900" loading="lazy" alt="special dish" class="img-cover">
           {% endif %}
         </div>
@@ -360,16 +385,6 @@
             <p class="section-subtitle label-2">{{ special_dish.subtitle }}</p>
             <h2 class="headline-1 section-title">{{ special_dish.title }}</h2>
             <p class="section-text">{{ special_dish.text }}</p>
-
-            <div class="wrapper">
-              <del class="del body-3">${{ special_dish.old_price }}</del>
-              <span class="span body-1">${{ special_dish.new_price }}</span>
-            </div>
-
-            <a href="#menu" class="btn btn-primary">
-              <span class="text text-1">View All Menu</span>
-              <span class="text text-2" aria-hidden="true">View All Menu</span>
-            </a>
 
           </div>
         </div>
@@ -410,7 +425,7 @@
                     <span class="badge label-1">{{ item.badge }}</span>
                     {% endif %}
 
-                    <span class="span title-2">${{ item.price }}</span>
+                    <span class="span title-2">₹{{ item.price }}</span>
                   </div>
 
                   <p class="card-text label-1">
@@ -424,10 +439,6 @@
             {% endfor %}
 
           </ul>
-
-          <p class="menu-text text-center">
-            During winter daily from <span class="span">7:00 pm</span> to <span class="span">9:00 pm</span>
-          </p>
 
           <a href="#" class="btn btn-primary">
             <span class="text text-1">View All Menu</span>
@@ -444,31 +455,44 @@
         - #TESTIMONIALS
       -->
 
-      {% if testimonial %}
-      <section class="section testi text-center has-bg-image"
-        {% if testimonial.background_image %}style="background-image: url('{{ testimonial.background_image.url }}')"{% endif %}
-        aria-label="testimonials">
+      {% if testimonials %}
+      <section class="section reviews" aria-label="reviews">
         <div class="container">
+          <p class="section-subtitle label-2 text-center">What Riders Say</p>
+          <h2 class="section-title headline-1 text-center">Customer Reviews</h2>
+        </div>
 
-          <div class="quote">"</div>
-
-          <p class="headline-2 testi-text">
-            {{ testimonial.text }}
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
+        <div class="reviews-track-wrapper">
+          <div class="reviews-track">
+            {% for t in testimonials %}
+            <article class="review-card">
+              <div class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+              <p class="review-text">&ldquo;{{ t.text }}&rdquo;</p>
+              <div class="review-profile">
+                {% if t.avatar %}
+                <img class="review-avatar" src="{{ t.avatar.url }}" width="52" height="52" loading="lazy" alt="{{ t.customer_name }}">
+                {% else %}
+                <span class="review-avatar-placeholder">{{ t.customer_name|first|upper }}</span>
+                {% endif %}
+                <p class="review-name">{{ t.customer_name }}</p>
+              </div>
+            </article>
+            {% endfor %}
+            {% for t in testimonials %}
+            <article class="review-card" aria-hidden="true">
+              <div class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+              <p class="review-text">&ldquo;{{ t.text }}&rdquo;</p>
+              <div class="review-profile">
+                {% if t.avatar %}
+                <img class="review-avatar" src="{{ t.avatar.url }}" width="52" height="52" loading="lazy" alt="" aria-hidden="true">
+                {% else %}
+                <span class="review-avatar-placeholder">{{ t.customer_name|first|upper }}</span>
+                {% endif %}
+                <p class="review-name">{{ t.customer_name }}</p>
+              </div>
+            </article>
+            {% endfor %}
           </div>
-
-          <div class="profile">
-            {% if testimonial.avatar %}
-            <img src="{{ testimonial.avatar.url }}" width="100" height="100" loading="lazy" alt="{{ testimonial.customer_name }}" class="img">
-            {% endif %}
-            <p class="label-2 profile-name">{{ testimonial.customer_name }}</p>
-          </div>
-
         </div>
       </section>
       {% endif %}
@@ -640,8 +664,14 @@
               <div class="event-card has-before hover:shine">
 
                 <div class="card-banner img-holder" style="--width: 350; --height: 450;">
+                  {% if event.media_type == "video" and event.video %}
+                  <video class="img-cover media-video" autoplay muted loop playsinline preload="metadata"
+                    aria-label="{{ event.title }}">
+                    <source src="{{ event.video.url }}">
+                  </video>
+                  {% elif event.image %}
                   <img src="{{ event.image.url }}" width="350" height="450" loading="lazy" alt="{{ event.title }}" class="img-cover">
-                  <time class="publish-date label-2" datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:'d/m/Y' }}</time>
+                  {% endif %}
                 </div>
 
                 <div class="card-content">
@@ -656,11 +686,6 @@
             {% endfor %}
 
           </ul>
-
-          <a href="#" class="btn btn-primary">
-            <span class="text text-1">View Our Blog</span>
-            <span class="text text-2" aria-hidden="true">View Our Blog</span>
-          </a>
 
         </div>
       </section>
@@ -682,9 +707,9 @@
 
           <a href="#" class="logo">
             {% if site.logo %}
-            <img src="{{ site.logo.url }}" width="160" height="50" loading="lazy" alt="{{ site.site_name }} home">
+            <img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
             {% else %}
-            <img src="{% static 'website/assets/images/logo.svg' %}" width="160" height="50" loading="lazy" alt="{{ site.site_name }} home">
+            <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
             {% endif %}
           </a>
 
@@ -734,19 +759,23 @@
           </li>
 
           <li>
-            <a href="#menu" class="label-2 footer-link hover-underline">Menus</a>
+            <a href="{% url 'menu' %}" class="label-2 footer-link hover-underline">Menus</a>
           </li>
 
           <li>
-            <a href="#about" class="label-2 footer-link hover-underline">About Us</a>
+            <a href="{% url 'about' %}" class="label-2 footer-link hover-underline">About Us</a>
           </li>
 
           <li>
-            <a href="#" class="label-2 footer-link hover-underline">Our Chefs</a>
+            <a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a>
           </li>
 
           <li>
-            <a href="#reservation" class="label-2 footer-link hover-underline">Contact</a>
+            <a href="{% url 'blog' %}" class="label-2 footer-link hover-underline">Blog</a>
+          </li>
+
+          <li>
+            <a href="{% url 'contact' %}" class="label-2 footer-link hover-underline">Contact</a>
           </li>
 
         </ul>

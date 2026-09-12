@@ -11,7 +11,7 @@
 const preloader = document.querySelector("[data-preaload]");
 
 window.addEventListener("load", function () {
-  preloader.classList.add("loaded");
+  if (preloader) preloader.classList.add("loaded");
   document.body.classList.add("loaded");
 });
 
@@ -38,9 +38,11 @@ const navTogglers = document.querySelectorAll("[data-nav-toggler]");
 const overlay = document.querySelector("[data-overlay]");
 
 const toggleNavbar = function () {
+  if (!navbar || !overlay) return;
   navbar.classList.toggle("active");
   overlay.classList.toggle("active");
   document.body.classList.toggle("nav-active");
+  document.body.style.overflow = document.body.classList.contains("nav-active") ? "hidden" : "";
 }
 
 addEventOnElements(navTogglers, "click", toggleNavbar);
@@ -57,6 +59,7 @@ const backTopBtn = document.querySelector("[data-back-top-btn]");
 let lastScrollPos = 0;
 
 const hideHeader = function () {
+  if (!header) return;
   const isScrollBottom = lastScrollPos < window.scrollY;
   if (isScrollBottom) {
     header.classList.add("hide");
@@ -68,6 +71,7 @@ const hideHeader = function () {
 }
 
 window.addEventListener("scroll", function () {
+  if (!header || !backTopBtn) return;
   if (window.scrollY >= 50) {
     header.classList.add("active");
     backTopBtn.classList.add("active");
@@ -88,6 +92,10 @@ const heroSlider = document.querySelector("[data-hero-slider]");
 const heroSliderItems = document.querySelectorAll("[data-hero-slider-item]");
 const heroSliderPrevBtn = document.querySelector("[data-prev-btn]");
 const heroSliderNextBtn = document.querySelector("[data-next-btn]");
+
+if (!heroSlider || !heroSliderItems.length || !heroSliderPrevBtn || !heroSliderNextBtn) {
+  // Inner pages do not have the homepage hero slider.
+} else {
 
 let currentSlidePos = 0;
 let lastActiveSliderItem = heroSliderItems[0];
@@ -141,6 +149,7 @@ addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseover", function
 addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseout", autoSlide);
 
 window.addEventListener("load", autoSlide);
+}
 
 
 
