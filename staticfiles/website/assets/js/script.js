@@ -11,7 +11,11 @@
 const preloader = document.querySelector("[data-preaload]");
 
 window.addEventListener("load", function () {
+<<<<<<< HEAD
   preloader.classList.add("loaded");
+=======
+  if (preloader) preloader.classList.add("loaded");
+>>>>>>> temp-branch
   document.body.classList.add("loaded");
 });
 
@@ -38,9 +42,17 @@ const navTogglers = document.querySelectorAll("[data-nav-toggler]");
 const overlay = document.querySelector("[data-overlay]");
 
 const toggleNavbar = function () {
+<<<<<<< HEAD
   navbar.classList.toggle("active");
   overlay.classList.toggle("active");
   document.body.classList.toggle("nav-active");
+=======
+  if (!navbar || !overlay) return;
+  navbar.classList.toggle("active");
+  overlay.classList.toggle("active");
+  document.body.classList.toggle("nav-active");
+  document.body.style.overflow = document.body.classList.contains("nav-active") ? "hidden" : "";
+>>>>>>> temp-branch
 }
 
 addEventOnElements(navTogglers, "click", toggleNavbar);
@@ -57,6 +69,10 @@ const backTopBtn = document.querySelector("[data-back-top-btn]");
 let lastScrollPos = 0;
 
 const hideHeader = function () {
+<<<<<<< HEAD
+=======
+  if (!header) return;
+>>>>>>> temp-branch
   const isScrollBottom = lastScrollPos < window.scrollY;
   if (isScrollBottom) {
     header.classList.add("hide");
@@ -68,6 +84,10 @@ const hideHeader = function () {
 }
 
 window.addEventListener("scroll", function () {
+<<<<<<< HEAD
+=======
+  if (!header || !backTopBtn) return;
+>>>>>>> temp-branch
   if (window.scrollY >= 50) {
     header.classList.add("active");
     backTopBtn.classList.add("active");
@@ -89,6 +109,13 @@ const heroSliderItems = document.querySelectorAll("[data-hero-slider-item]");
 const heroSliderPrevBtn = document.querySelector("[data-prev-btn]");
 const heroSliderNextBtn = document.querySelector("[data-next-btn]");
 
+<<<<<<< HEAD
+=======
+if (!heroSlider || !heroSliderItems.length || !heroSliderPrevBtn || !heroSliderNextBtn) {
+  // Inner pages do not have the homepage hero slider.
+} else {
+
+>>>>>>> temp-branch
 let currentSlidePos = 0;
 let lastActiveSliderItem = heroSliderItems[0];
 
@@ -141,6 +168,10 @@ addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseover", function
 addEventOnElements([heroSliderNextBtn, heroSliderPrevBtn], "mouseout", autoSlide);
 
 window.addEventListener("load", autoSlide);
+<<<<<<< HEAD
+=======
+}
+>>>>>>> temp-branch
 
 
 
@@ -167,4 +198,8 @@ window.addEventListener("mousemove", function (event) {
     parallaxItems[i].style.transform = `translate3d(${x}px, ${y}px, 0px)`;
   }
 
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> temp-branch

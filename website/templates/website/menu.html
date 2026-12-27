@@ -1,0 +1,54 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu | {{ site.site_name }}</title>
+<link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/pages.css' %}">
+</head>
+<body id="top">
+{% include 'website/partials/header.html' %}
+<main class="page-main">
+
+  <section class="page-hero">
+    <p class="section-subtitle label-2">Taste the Difference</p>
+    <h1 class="display-1">Our Menu</h1>
+  </section>
+
+  {% for item in menu_showcase_items %}
+  <section class="section menu-page">
+    <div class="container menu-page-grid">
+      {% if forloop.counter0|divisibleby:2 %}
+      <div class="about-copy">
+        <h2 class="headline-1">{{ item.heading }}</h2>
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </div>
+      <div>
+        {% if item.image %}<img class="menu-page-media" src="{{ item.image.url }}" alt="{{ item.heading }}">{% endif %}
+      </div>
+      {% else %}
+      <div>
+        {% if item.image %}<img class="menu-page-media" src="{{ item.image.url }}" alt="{{ item.heading }}">{% endif %}
+      </div>
+      <div class="about-copy">
+        <h2 class="headline-1">{{ item.heading }}</h2>
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% empty %}
+  <section class="section menu-page">
+    <div class="container">
+      <p>Menu coming soon.</p>
+    </div>
+  </section>
+  {% endfor %}
+
+</main>
+{% include 'website/partials/footer.html' %}
+<script src="{% static 'website/assets/js/script.js' %}"></script>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</body>
+</html>

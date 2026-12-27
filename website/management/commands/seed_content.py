@@ -7,6 +7,10 @@ from django.conf import settings
 from website.models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
     SpecialDish, MenuItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
+<<<<<<< HEAD
+=======
+    BlogSection, BlogPost,
+>>>>>>> temp-branch
 )
 
 IMG_DIR = Path(settings.BASE_DIR) / "website" / "static" / "website" / "assets" / "images"
@@ -15,6 +19,11 @@ IMG_DIR = Path(settings.BASE_DIR) / "website" / "static" / "website" / "assets" 
 def img_file(name):
     path = IMG_DIR / name
     return File(open(path, "rb"), name=name) if path.exists() else None
+
+
+def html_paragraphs(text):
+    """Turn blank-line-separated plain text into CKEditor-friendly HTML paragraphs."""
+    return "".join(f"<p>{para.strip()}</p>" for para in text.split("\n\n") if para.strip())
 
 
 class Command(BaseCommand):
@@ -201,5 +210,64 @@ class Command(BaseCommand):
             for name, url, order in socials:
                 SocialLink.objects.create(name=name, url=url, order=order)
         self.stdout.write(self.style.SUCCESS("SocialLinks ready"))
+
+        # Blog
+        BlogSection.load()
+        if not BlogPost.objects.exists():
+            posts = [
+                dict(
+                    title="5 Breakfast Staples Every Rider Loves",
+                    author_name="Torque Tales Team",
+                    excerpt="From hearty omelettes to slow-brewed coffee, here's what fuels our morning regulars before they hit the road.",
+                    content=(
+                        "Every good ride starts with a good breakfast, and our kitchen team knows it. "
+                        "Over the years we've noticed a pattern in what our regular riders order before "
+                        "heading out for a long weekend run.\n\n"
+                        "Top of the list is our classic omelette, packed with fresh vegetables and served "
+                        "with buttered toast. It's quick, filling, and won't slow you down.\n\n"
+                        "Right behind it is our slow-brewed filter coffee — strong enough to wake you up, "
+                        "smooth enough to enjoy while you check your tyre pressure one last time."
+                    ),
+                    image="service-1.jpg", order=1,
+                ),
+                dict(
+                    title="Behind the Scenes: How We Pick Our Ingredients",
+                    author_name="Chef Arjun",
+                    excerpt="A short look at how our kitchen sources fresh produce every single morning.",
+                    content=(
+                        "Good food starts long before it reaches your table. Every morning, our kitchen "
+                        "team heads to the local market to hand-pick vegetables, herbs, and dairy for the day.\n\n"
+                        "We work with a small group of trusted local suppliers who share our belief that "
+                        "fresh, seasonal ingredients make all the difference. Nothing sits in cold storage "
+                        "longer than it has to.\n\n"
+                        "This is also why our menu changes slightly with the seasons — we cook with what's "
+                        "actually good right now, not what's convenient."
+                    ),
+                    image="service-2.jpg", order=2,
+                ),
+                dict(
+                    title="Why Torque Tales Is More Than Just a Café",
+                    author_name="Torque Tales Team",
+                    excerpt="A café built for riders, storytellers and anyone who loves good food after a long journey.",
+                    content=(
+                        "Torque Tales started as a simple idea: a place where riders could stop, refuel, "
+                        "and swap stories about the road. Somewhere along the way, it grew into a proper "
+                        "community hub.\n\n"
+                        "On any given weekend you'll find touring groups planning their next route over "
+                        "breakfast, solo travellers charging their phones while writing in a journal, and "
+                        "regulars who just come for the coffee and the conversation.\n\n"
+                        "Whatever brings you in, we hope you leave with a full stomach and a good story."
+                    ),
+                    image="service-3.jpg", order=3,
+                ),
+            ]
+            for post_data in posts:
+                f = img_file(post_data.pop("image"))
+                post_data["content"] = html_paragraphs(post_data["content"])
+                post = BlogPost(**post_data)
+                if f:
+                    post.cover_image.save(f.name, f, save=False)
+                post.save()
+        self.stdout.write(self.style.SUCCESS("Blog ready"))
 
         self.stdout.write(self.style.SUCCESS("\nAll done! Your homepage content is now in the database."))

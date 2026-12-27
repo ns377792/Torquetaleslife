@@ -1,0 +1,99 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | {{ site.site_name }}</title>
+<link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/pages.css' %}">
+</head>
+<body id="top">
+{% include 'website/partials/header.html' %}
+<main class="page-main">
+
+  <!-- Top banner: background photo editable from admin (About Section > Page hero background) -->
+  <section class="page-hero"{% if about.page_hero_background %} style="background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.8)),url('{{ about.page_hero_background.url }}') center/cover"{% endif %}>
+    <p class="section-subtitle label-2">Our Story</p>
+    <h1 class="display-1">About Us</h1>
+  </section>
+
+  <!-- Section 1: image left, text right (centered), no button -->
+  <section class="section about-page">
+    <div class="container about-page-grid">
+      <div>
+        {% if about.banner_media_type == "video" and about.banner_video %}
+        <video class="about-page-media" src="{{ about.banner_video.url }}" autoplay muted loop playsinline></video>
+        {% elif about.banner_image %}
+        <img class="about-page-media" src="{{ about.banner_image.url }}" alt="{{ about.title }}">
+        {% endif %}
+      </div>
+      <div class="about-copy text-center">
+        <p class="section-subtitle label-2">{{ about.subtitle }}</p>
+        <h2 class="headline-1">{{ about.title }}</h2>
+        <p>{{ about.text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: same style, mirrored - text left, image right -->
+  <section class="section about-page">
+    <div class="container about-page-grid">
+      <div class="about-copy text-center">
+        <p class="section-subtitle label-2">{{ about_highlight.subtitle }}</p>
+        <h2 class="headline-1">{{ about_highlight.title }}</h2>
+        <p>{{ about_highlight.text }}</p>
+      </div>
+      <div>
+        {% if about_highlight.media_type == "video" and about_highlight.video %}
+        <video class="about-page-media" src="{{ about_highlight.video.url }}" autoplay muted loop playsinline></video>
+        {% elif about_highlight.image %}
+        <img class="about-page-media" src="{{ about_highlight.image.url }}" alt="{{ about_highlight.title }}">
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Our Story -->
+  <section class="section about-page">
+    <div class="container about-page-grid">
+      <div>
+        {% if our_story.image %}
+        <img class="about-page-media" src="{{ our_story.image.url }}" alt="{{ our_story.title }}">
+        {% endif %}
+      </div>
+      <div class="about-copy">
+        <p class="section-subtitle label-2">{{ our_story.subtitle }}</p>
+        <h2 class="headline-1">{{ our_story.title }}</h2>
+        <p>{{ our_story.text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Our Team -->
+  <section class="section team-page">
+    <div class="container">
+      <div class="page-heading">
+        <p class="section-subtitle text-center label-2">{{ team_section.subtitle }}</p>
+        <h2 class="headline-1">{{ team_section.title }}</h2>
+        {% if team_section.text %}<p>{{ team_section.text }}</p>{% endif %}
+      </div>
+      <div class="team-grid">
+        {% for member in team_members %}
+        <article class="team-card">
+          {% if member.photo %}<img class="team-card-photo" src="{{ member.photo.url }}" alt="{{ member.name }}">{% endif %}
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+        </article>
+        {% empty %}
+        <p>Team members coming soon.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>
+{% include 'website/partials/footer.html' %}
+<script src="{% static 'website/assets/js/script.js' %}"></script>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</body>
+</html>

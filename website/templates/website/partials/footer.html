@@ -1,0 +1,129 @@
+{% load static %}
+<footer class="footer section has-bg-image text-center"
+    {% if site.footer_background %}style="background-image: url('{{ site.footer_background.url }}')"{% endif %}>
+    <div class="container">
+
+      <div class="footer-top grid-list">
+
+        <div class="footer-brand has-before has-after">
+
+          <a href="{% url 'index' %}" class="logo">
+            {% if site.logo %}
+            <img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
+            {% else %}
+            <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
+            {% endif %}
+          </a>
+
+          <address class="body-4">
+            {{ site.address }}
+          </address>
+
+          <a href="mailto:{{ site.email }}" class="body-4 contact-link">{{ site.email }}</a>
+          <a href="tel:{{ site.booking_phone_link }}" class="body-4 contact-link">Booking Request : {{ site.booking_phone }}</a>
+
+          <p class="body-4">
+            {{ site.footer_open_hours }}
+          </p>
+
+          <div class="wrapper">
+            <div class="separator"></div>
+            <div class="separator"></div>
+            <div class="separator"></div>
+          </div>
+
+          <p class="title-1">Get News & Offers</p>
+
+          <p class="label-1">
+            {{ site.newsletter_offer_text }}
+          </p>
+
+          <form action="{% url 'index' %}#top" method="post" class="input-wrapper">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="newsletter">
+            <div class="icon-wrapper">
+              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+              <input type="email" name="email_address" placeholder="Your email" autocomplete="off" class="input-field" required>
+            </div>
+
+            <button type="submit" class="btn btn-secondary">
+              <span class="text text-1">Subscribe</span>
+              <span class="text text-2" aria-hidden="true">Subscribe</span>
+            </button>
+          </form>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <a href="{% url 'index' %}" class="label-2 footer-link hover-underline">Home</a>
+          </li>
+
+          <li>
+            <a href="{% url 'menu' %}" class="label-2 footer-link hover-underline">Menus</a>
+          </li>
+
+          <li>
+            <a href="{% url 'about' %}" class="label-2 footer-link hover-underline">About Us</a>
+          </li>
+
+          <li>
+            <a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a>
+          </li>
+
+          <li>
+            <a href="{% url 'blog' %}" class="label-2 footer-link hover-underline">Blog</a>
+          </li>
+
+          <li>
+            <a href="{% url 'contact' %}" class="label-2 footer-link hover-underline">Contact</a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          {% for social in social_links %}
+          <li>
+            <a href="{{ social.url }}" target="_blank" rel="noopener" class="label-2 footer-link footer-social-link hover-underline">
+              {% if "facebook" in social.name|lower %}
+              <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
+              {% elif "instagram" in social.name|lower %}
+              <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>
+              {% elif "twitter" in social.name|lower or "x.com" in social.name|lower %}
+              <ion-icon name="logo-twitter" aria-hidden="true"></ion-icon>
+              {% elif "youtube" in social.name|lower %}
+              <ion-icon name="logo-youtube" aria-hidden="true"></ion-icon>
+              {% elif "whatsapp" in social.name|lower %}
+              <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+              {% elif "linkedin" in social.name|lower %}
+              <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+              {% elif "pinterest" in social.name|lower %}
+              <ion-icon name="logo-pinterest" aria-hidden="true"></ion-icon>
+              {% elif "tiktok" in social.name|lower %}
+              <ion-icon name="logo-tiktok" aria-hidden="true"></ion-icon>
+              {% elif "telegram" in social.name|lower %}
+              <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+              {% elif "google" in social.name|lower or "map" in social.name|lower %}
+              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+              {% else %}
+              <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
+              {% endif %}
+              <span>{{ social.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+
+        </ul>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          {{ site.copyright_text }}
+        </p>
+      </div>
+
+    </div>
+  </footer>

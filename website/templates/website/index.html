@@ -135,14 +135,14 @@
           </li>
 
           <li class="navbar-item">
-            <a href="#menu" class="navbar-link hover-underline">
+            <a href="{% url 'menu' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">Menus</span>
             </a>
           </li>
 
           <li class="navbar-item">
-            <a href="#about" class="navbar-link hover-underline">
+            <a href="{% url 'about' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">About Us</span>
             </a>
@@ -156,7 +156,14 @@
           </li>
 
           <li class="navbar-item">
-            <a href="#reservation" class="navbar-link hover-underline">
+            <a href="{% url 'blog' %}" class="navbar-link hover-underline">
+              <div class="separator"></div>
+              <span class="span">Blog</span>
+            </a>
+          </li>
+
+          <li class="navbar-item">
+            <a href="{% url 'contact' %}" class="navbar-link hover-underline">
               <div class="separator"></div>
               <span class="span">Contact</span>
             </a>
@@ -448,6 +455,7 @@
         - #TESTIMONIALS
       -->
 
+<<<<<<< HEAD
       {% if testimonial %}
       <section class="section testi text-center has-bg-image{% if testimonial.background_media_type == 'video' and testimonial.background_video %} has-media-video{% endif %}"
         {% if testimonial.background_media_type == "image" and testimonial.background_image %}style="background-image: url('{{ testimonial.background_image.url }}')"{% endif %}
@@ -458,27 +466,46 @@
           <source src="{{ testimonial.background_video.url }}">
         </video>
         {% endif %}
+=======
+      {% if testimonials %}
+      <section class="section reviews" aria-label="reviews">
+>>>>>>> temp-branch
         <div class="container">
+          <p class="section-subtitle label-2 text-center">What Riders Say</p>
+          <h2 class="section-title headline-1 text-center">Customer Reviews</h2>
+        </div>
 
-          <div class="quote">"</div>
-
-          <p class="headline-2 testi-text">
-            {{ testimonial.text }}
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
+        <div class="reviews-track-wrapper">
+          <div class="reviews-track">
+            {% for t in testimonials %}
+            <article class="review-card">
+              <div class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+              <p class="review-text">&ldquo;{{ t.text }}&rdquo;</p>
+              <div class="review-profile">
+                {% if t.avatar %}
+                <img class="review-avatar" src="{{ t.avatar.url }}" width="52" height="52" loading="lazy" alt="{{ t.customer_name }}">
+                {% else %}
+                <span class="review-avatar-placeholder">{{ t.customer_name|first|upper }}</span>
+                {% endif %}
+                <p class="review-name">{{ t.customer_name }}</p>
+              </div>
+            </article>
+            {% endfor %}
+            {% for t in testimonials %}
+            <article class="review-card" aria-hidden="true">
+              <div class="stars" aria-hidden="true">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+              <p class="review-text">&ldquo;{{ t.text }}&rdquo;</p>
+              <div class="review-profile">
+                {% if t.avatar %}
+                <img class="review-avatar" src="{{ t.avatar.url }}" width="52" height="52" loading="lazy" alt="" aria-hidden="true">
+                {% else %}
+                <span class="review-avatar-placeholder">{{ t.customer_name|first|upper }}</span>
+                {% endif %}
+                <p class="review-name">{{ t.customer_name }}</p>
+              </div>
+            </article>
+            {% endfor %}
           </div>
-
-          <div class="profile">
-            {% if testimonial.avatar %}
-            <img src="{{ testimonial.avatar.url }}" width="100" height="100" loading="lazy" alt="{{ testimonial.customer_name }}" class="img">
-            {% endif %}
-            <p class="label-2 profile-name">{{ testimonial.customer_name }}</p>
-          </div>
-
         </div>
       </section>
       {% endif %}
@@ -673,8 +700,51 @@
 
           </ul>
 
+<<<<<<< HEAD
+=======
         </div>
       </section>
+
+      <!-- 
+        - #MAP / LOCATION
+      -->
+
+      {% if site.map_embed_url %}
+      <section class="section map-section" aria-label="our location">
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Find Us</p>
+          <h2 class="section-title headline-1 text-center">Our Location</h2>
+
+          <div class="map-wrapper" style="position: relative; border-radius: 20px; overflow: hidden; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+
+            {% if site.map_link %}
+            <a href="{{ site.map_link }}" target="_blank" rel="noopener"
+              style="position:absolute; top:16px; left:16px; z-index:2; background: var(--white); color: var(--smoky-black-1);
+              padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; display:inline-flex; align-items:center;
+              gap:6px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); text-decoration:none;">
+              Open in Maps
+              <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+            </a>
+            {% endif %}
+
+            <iframe
+              src="{{ site.map_embed_url }}"
+              width="100%"
+              height="450"
+              style="border:0; display:block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="{{ site.site_name }} location map">
+            </iframe>
+
+          </div>
+
+>>>>>>> temp-branch
+        </div>
+      </section>
+      {% endif %}
 
     </article>
   </main>
@@ -683,6 +753,7 @@
     - #FOOTER
   -->
 
+<<<<<<< HEAD
   <footer class="footer section has-bg-image text-center"
     {% if site.footer_background %}style="background-image: url('{{ site.footer_background.url }}')"{% endif %}>
     <div class="container">
@@ -782,6 +853,9 @@
 
     </div>
   </footer>
+=======
+  {% include 'website/partials/footer.html' %}
+>>>>>>> temp-branch
 
   <!-- 
     - #BACK TO TOP

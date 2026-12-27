@@ -1,0 +1,65 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You | {{ site.site_name }}</title>
+<meta name="description" content="Your table reservation request has been received.">
+<link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'website/assets/css/pages.css' %}">
+</head>
+<body id="top">
+
+{% include 'website/partials/header.html' %}
+
+<main class="page-main">
+
+  <section class="page-hero">
+    <p class="section-subtitle label-2">Reservation Received</p>
+    <h1 class="display-1">Thank You{% if guest_name %}, {{ guest_name }}{% endif %}!</h1>
+  </section>
+
+  <section class="section thank-you-page">
+    <div class="container text-center" style="max-width: 640px; margin-inline: auto;">
+
+      <ion-icon name="checkmark-circle-outline" style="font-size: 72px; color: var(--gold-crayola);" aria-hidden="true"></ion-icon>
+
+      <p class="body-2" style="margin-block: 20px 8px;">
+        Your table reservation request has been received. Our team will call
+        or message you shortly to confirm the details.
+      </p>
+
+      {% if reservation_date or reservation_time %}
+      <p class="body-4" style="margin-bottom: 32px;">
+        Requested for:
+        {% if reservation_date %}<strong>{{ reservation_date }}</strong>{% endif %}
+        {% if reservation_time %}at <strong>{{ reservation_time }}</strong>{% endif %}
+      </p>
+      {% endif %}
+
+      <p class="body-4">
+        Need to change something or book urgently? Call us at
+        <a href="tel:{{ site.booking_phone_link }}" class="link">{{ site.booking_phone }}</a>.
+      </p>
+
+      <div class="wrapper" style="display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap;">
+        <a href="{% url 'index' %}" class="btn btn-secondary">
+          <span class="text text-1">Back to Home</span>
+          <span class="text text-2" aria-hidden="true">Back to Home</span>
+        </a>
+        <a href="{% url 'menu' %}" class="btn btn-secondary">
+          <span class="text text-1">Explore Our Menu</span>
+          <span class="text text-2" aria-hidden="true">Explore Our Menu</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+{% include 'website/partials/footer.html' %}
+<script src="{% static 'website/assets/js/script.js' %}"></script>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+</body>
+</html>

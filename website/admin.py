@@ -4,8 +4,14 @@ from django.utils.html import format_html
 
 from .models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
+<<<<<<< HEAD
     SpecialDish, MenuItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
     Reservation, NewsletterSubscriber,
+=======
+    AboutHighlightSection, OurStorySection, TeamSection, TeamMember,
+    SpecialDish, MenuItem, MenuShowcaseItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
+    Reservation, NewsletterSubscriber, BlogSection, BlogPost,
+>>>>>>> temp-branch
 )
 
 
@@ -68,6 +74,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             "footer_background", "footer_open_hours",
             "newsletter_offer_text", "copyright_text",
         )}),
+        ("Location / Map", {"fields": ("map_embed_url", "map_link")}),
     )
 
     def has_add_permission(self, request):
@@ -124,6 +131,47 @@ class AboutSectionAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
         return False
 
 
+@admin.register(AboutHighlightSection)
+class AboutHighlightSectionAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
+    radio_fields = {"media_type": admin.HORIZONTAL}
+
+    def has_add_permission(self, request):
+        return not AboutHighlightSection.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(OurStorySection)
+class OurStorySectionAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not OurStorySection.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(TeamSection)
+class TeamSectionAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not TeamSection.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = ("order", "name", "role", "photo_preview", "is_active")
+    list_editable = ("order", "is_active")
+    list_display_links = ("name",)
+    ordering = ("order",)
+
+    def photo_preview(self, obj):
+        return thumb(obj, "photo")
+    photo_preview.short_description = "Photo"
+
+
 @admin.register(SpecialDish)
 class SpecialDishAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
     radio_fields = {"media_type": admin.HORIZONTAL}
@@ -137,8 +185,8 @@ class SpecialDishAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
 
 @admin.register(MenuItem)
 class MenuItemAdmin(admin.ModelAdmin):
-    list_display = ("order", "title", "price", "badge", "image_preview", "is_active")
-    list_editable = ("order", "price", "badge", "is_active")
+    list_display = ("order", "title", "price", "badge", "image_preview", "show_on_homepage", "is_active")
+    list_editable = ("order", "price", "badge", "show_on_homepage", "is_active")
     list_display_links = ("title",)
     ordering = ("order",)
     search_fields = ("title",)
@@ -148,10 +196,28 @@ class MenuItemAdmin(admin.ModelAdmin):
     image_preview.short_description = "Image"
 
 
+<<<<<<< HEAD
 @admin.register(Testimonial)
 class TestimonialAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
     list_display = ("order", "customer_name", "background_media_type", "avatar_preview", "is_active")
+=======
+@admin.register(MenuShowcaseItem)
+class MenuShowcaseItemAdmin(admin.ModelAdmin):
+    list_display = ("order", "heading", "image_preview", "is_active")
+>>>>>>> temp-branch
     list_editable = ("order", "is_active")
+    list_display_links = ("heading",)
+    ordering = ("order",)
+
+    def image_preview(self, obj):
+        return thumb(obj, "image")
+    image_preview.short_description = "Image"
+
+
+@admin.register(Testimonial)
+class TestimonialAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
+    list_display = ("order", "customer_name", "rating", "background_media_type", "avatar_preview", "is_active")
+    list_editable = ("order", "rating", "is_active")
     list_display_links = ("customer_name",)
     ordering = ("order",)
     radio_fields = {"background_media_type": admin.HORIZONTAL}
@@ -225,6 +291,37 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
     ordering = ("-subscribed_at",)
 
 
+<<<<<<< HEAD
+=======
+@admin.register(BlogSection)
+class BlogSectionAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not BlogSection.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(BlogPost)
+class BlogPostAdmin(admin.ModelAdmin):
+    list_display = ("order", "title", "author_name", "published_date", "image_preview", "is_active")
+    list_editable = ("order", "is_active")
+    list_display_links = ("title",)
+    list_filter = ("is_active", "published_date")
+    search_fields = ("title", "author_name", "content")
+    ordering = ("-published_date", "order")
+    prepopulated_fields = {"slug": ("title",)}
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "author_name", "published_date", "order", "is_active")}),
+        ("Content", {"fields": ("cover_image", "excerpt", "content")}),
+    )
+
+    def image_preview(self, obj):
+        return thumb(obj, "cover_image")
+    image_preview.short_description = "Cover"
+
+
+>>>>>>> temp-branch
 admin.site.site_header = "Torque Tales Website Administration"
 admin.site.site_title = "Torque Tales Admin"
 admin.site.index_title = "Manage Torque Tales website content"
