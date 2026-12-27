@@ -1,5 +1,9 @@
+from datetime import datetime
+from urllib.parse import urlencode
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.urls import reverse
 
 from .models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
@@ -9,24 +13,51 @@ from .models import (
 )
 
 
+def _handle_reservation_post(request, fallback_redirect_target):
+    """Create a Reservation from POST data.
+
+    On success, redirects to the 'Thank You' page with the reservation's
+    name/date/time passed along so it can show a personalized confirmation.
+    On failure, redirects back to `fallback_redirect_target` (the page the
+    form was submitted from) with an error message, so the visitor can fix
+    the form and try again.
+    """
+    try:
+        reservation = Reservation.objects.create(
+            name=request.POST.get("name", "").strip(),
+            phone=request.POST.get("phone", "").strip(),
+            persons=request.POST.get("person", "").strip(),
+            reservation_date=request.POST.get("reservation-date") or None,
+            reservation_time=request.POST.get("time", "").strip(),
+            message=request.POST.get("message", "").strip(),
+        )
+        pretty_date = ""
+        if reservation.reservation_date:
+            # reservation.reservation_date may still be the raw "YYYY-MM-DD"
+            # string from the form (Django only converts it to a real date
+            # object when re-fetched from the database), so parse it safely.
+            try:
+                pretty_date = datetime.strptime(str(reservation.reservation_date), "%Y-%m-%d").strftime("%b %d, %Y")
+            except ValueError:
+                pretty_date = str(reservation.reservation_date)
+
+        query = urlencode({
+            "name": reservation.name,
+            "date": pretty_date,
+            "time": reservation.reservation_time,
+        })
+        return redirect(f"{reverse('reservation_thank_you')}?{query}")
+    except Exception:
+        messages.error(request, "Sorry, something went wrong with your reservation. Please check the form and try again.")
+        return redirect(fallback_redirect_target)
+
+
 def index(request):
     if request.method == "POST":
         form_type = request.POST.get("form_type")
 
         if form_type == "reservation":
-            try:
-                Reservation.objects.create(
-                    name=request.POST.get("name", "").strip(),
-                    phone=request.POST.get("phone", "").strip(),
-                    persons=request.POST.get("person", "").strip(),
-                    reservation_date=request.POST.get("reservation-date") or None,
-                    reservation_time=request.POST.get("time", "").strip(),
-                    message=request.POST.get("message", "").strip(),
-                )
-                messages.success(request, "Thanks! Your table reservation request has been received.")
-            except Exception:
-                messages.error(request, "Sorry, something went wrong with your reservation. Please check the form and try again.")
-            return redirect(request.path + "#reservation")
+            return _handle_reservation_post(request, request.path + "#reservation")
 
         if form_type == "newsletter":
             email = request.POST.get("email_address", "").strip()
@@ -111,21 +142,19 @@ def blog_detail(request, slug):
 
 def contact(request):
     if request.method == "POST" and request.POST.get("form_type") == "reservation":
-        try:
-            Reservation.objects.create(
-                name=request.POST.get("name", "").strip(),
-                phone=request.POST.get("phone", "").strip(),
-                persons=request.POST.get("person", "").strip(),
-                reservation_date=request.POST.get("reservation-date") or None,
-                reservation_time=request.POST.get("time", "").strip(),
-                message=request.POST.get("message", "").strip(),
-            )
-            messages.success(request, "Thanks! Your table reservation request has been received.")
-        except Exception:
-            messages.error(request, "Sorry, something went wrong. Please check the form and try again.")
-        return redirect("contact")
+        return _handle_reservation_post(request, "contact")
 
     return render(request, "website/contact.html", {
         "site": SiteSettings.load(),
         "social_links": SocialLink.objects.filter(is_active=True),
+    })
+
+
+def reservation_thank_you(request):
+    return render(request, "website/thank_you.html", {
+        "site": SiteSettings.load(),
+        "social_links": SocialLink.objects.filter(is_active=True),
+        "guest_name": request.GET.get("name", "").strip(),
+        "reservation_date": request.GET.get("date", "").strip(),
+        "reservation_time": request.GET.get("time", "").strip(),
     })

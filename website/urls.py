@@ -9,4 +9,5 @@ urlpatterns = [
     path('blog/', views.blog, name='blog'),
     path('blog/<slug:slug>/', views.blog_detail, name='blog_detail'),
     path('contact/', views.contact, name='contact'),
+    path('reservation/thank-you/', views.reservation_thank_you, name='reservation_thank_you'),
 ]

@@ -69,6 +69,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
             "footer_background", "footer_open_hours",
             "newsletter_offer_text", "copyright_text",
         )}),
+        ("Location / Map", {"fields": ("map_embed_url", "map_link")}),
     )
 
     def has_add_permission(self, request):

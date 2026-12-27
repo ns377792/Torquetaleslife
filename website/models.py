@@ -75,6 +75,26 @@ class SiteSettings(models.Model):
     newsletter_offer_text = models.CharField(max_length=100, default="Subscribe us & Get 25% Off.")
     copyright_text = models.CharField(max_length=255, default="© 2026 Torque Tales. All Rights Reserved")
 
+    map_embed_url = models.URLField(
+        max_length=500, blank=True,
+        help_text=(
+            "The map shown at the bottom of the home page. This must be the "
+            "special EMBED link, not a normal share link (a maps.app.goo.gl "
+            "or maps.google.com/... link will not display). To get it: open "
+            "Google Maps, search your location, click Share, open the "
+            "'Embed a map' tab, click Copy HTML, then paste ONLY the URL "
+            "inside src=\"...\" here (starts with https://www.google.com/maps/embed?pb=)."
+        ),
+    )
+    map_link = models.URLField(
+        max_length=500, blank=True,
+        help_text=(
+            "Any normal Google Maps link (e.g. a maps.app.goo.gl share link). "
+            "Used for the 'Open in Maps' button on top of the map so visitors "
+            "can open it in the Google Maps app."
+        ),
+    )
+
     class Meta:
         verbose_name = "Site Setting"
         verbose_name_plural = "Site Settings"

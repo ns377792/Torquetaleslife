@@ -2247,3 +2247,19 @@ textarea.input-field {
   .review-card { flex-basis: 280px; padding: 24px; }
   .reviews-track { animation-duration: 32s; }
 }
+
+/**
+ * FOOTER SOCIAL ICONS
+ */
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-social-link ion-icon {
+  font-size: 18px;
+  color: var(--gold-crayola);
+  flex-shrink: 0;
+}

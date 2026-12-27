@@ -133,27 +133,7 @@
     </section>
   </main>
 
-  <footer class="gallery-footer text-center">
-    <div class="container">
-      <a href="{% url 'index' %}" class="logo gallery-footer-logo">
-        {% if site.logo %}<img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" alt="{{ site.site_name }} home">{% else %}<img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" alt="{{ site.site_name }} home">{% endif %}
-      </a>
-      <address class="body-4">{{ site.address }}</address>
-      <a href="mailto:{{ site.email }}" class="body-4 contact-link">{{ site.email }}</a>
-      <a href="tel:{{ site.booking_phone_link }}" class="body-4 contact-link">Booking Request: {{ site.booking_phone }}</a>
-      <ul class="gallery-footer-links">
-        <li><a href="{% url 'index' %}" class="label-2 footer-link hover-underline">Home</a></li>
-        <li><a href="{% url 'index' %}#menu" class="label-2 footer-link hover-underline">Menus</a></li>
-        <li><a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a></li>
-        <li><a href="{% url 'blog' %}" class="label-2 footer-link hover-underline">Blog</a></li>
-        <li><a href="{% url 'index' %}#reservation" class="label-2 footer-link hover-underline">Contact</a></li>
-      </ul>
-      <div class="gallery-socials">
-        {% for social in social_links %}<a href="{{ social.url }}" target="_blank" rel="noopener" class="label-2 footer-link hover-underline">{{ social.name }}</a>{% endfor %}
-      </div>
-      <p class="copyright">{{ site.copyright_text }}</p>
-    </div>
-  </footer>
+  {% include 'website/partials/footer.html' %}
 
   <a href="#top" class="back-top-btn active" aria-label="back to top" data-back-top-btn><ion-icon name="chevron-up" aria-hidden="true"></ion-icon></a>
   <script src="{% static 'website/assets/js/script.js' %}"></script>

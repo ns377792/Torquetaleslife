@@ -690,6 +690,46 @@
         </div>
       </section>
 
+      <!-- 
+        - #MAP / LOCATION
+      -->
+
+      {% if site.map_embed_url %}
+      <section class="section map-section" aria-label="our location">
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Find Us</p>
+          <h2 class="section-title headline-1 text-center">Our Location</h2>
+
+          <div class="map-wrapper" style="position: relative; border-radius: 20px; overflow: hidden; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+
+            {% if site.map_link %}
+            <a href="{{ site.map_link }}" target="_blank" rel="noopener"
+              style="position:absolute; top:16px; left:16px; z-index:2; background: var(--white); color: var(--smoky-black-1);
+              padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; display:inline-flex; align-items:center;
+              gap:6px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); text-decoration:none;">
+              Open in Maps
+              <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+            </a>
+            {% endif %}
+
+            <iframe
+              src="{{ site.map_embed_url }}"
+              width="100%"
+              height="450"
+              style="border:0; display:block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="{{ site.site_name }} location map">
+            </iframe>
+
+          </div>
+
+        </div>
+      </section>
+      {% endif %}
+
     </article>
   </main>
 
@@ -697,109 +737,7 @@
     - #FOOTER
   -->
 
-  <footer class="footer section has-bg-image text-center"
-    {% if site.footer_background %}style="background-image: url('{{ site.footer_background.url }}')"{% endif %}>
-    <div class="container">
-
-      <div class="footer-top grid-list">
-
-        <div class="footer-brand has-before has-after">
-
-          <a href="#" class="logo">
-            {% if site.logo %}
-            <img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
-            {% else %}
-            <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
-            {% endif %}
-          </a>
-
-          <address class="body-4">
-            {{ site.address }}
-          </address>
-
-          <a href="mailto:{{ site.email }}" class="body-4 contact-link">{{ site.email }}</a>
-          <a href="tel:{{ site.booking_phone_link }}" class="body-4 contact-link">Booking Request : {{ site.booking_phone }}</a>
-
-          <p class="body-4">
-            {{ site.footer_open_hours }}
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
-          </div>
-
-          <p class="title-1">Get News & Offers</p>
-
-          <p class="label-1">
-            {{ site.newsletter_offer_text }}
-          </p>
-
-          <form action="#top" method="post" class="input-wrapper">
-            {% csrf_token %}
-            <input type="hidden" name="form_type" value="newsletter">
-            <div class="icon-wrapper">
-              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-              <input type="email" name="email_address" placeholder="Your email" autocomplete="off" class="input-field" required>
-            </div>
-
-            <button type="submit" class="btn btn-secondary">
-              <span class="text text-1">Subscribe</span>
-              <span class="text text-2" aria-hidden="true">Subscribe</span>
-            </button>
-          </form>
-
-        </div>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="#home" class="label-2 footer-link hover-underline">Home</a>
-          </li>
-
-          <li>
-            <a href="{% url 'menu' %}" class="label-2 footer-link hover-underline">Menus</a>
-          </li>
-
-          <li>
-            <a href="{% url 'about' %}" class="label-2 footer-link hover-underline">About Us</a>
-          </li>
-
-          <li>
-            <a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a>
-          </li>
-
-          <li>
-            <a href="{% url 'blog' %}" class="label-2 footer-link hover-underline">Blog</a>
-          </li>
-
-          <li>
-            <a href="{% url 'contact' %}" class="label-2 footer-link hover-underline">Contact</a>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          {% for social in social_links %}
-          <li>
-            <a href="{{ social.url }}" target="_blank" class="label-2 footer-link hover-underline">{{ social.name }}</a>
-          </li>
-          {% endfor %}
-
-        </ul>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">
-          {{ site.copyright_text }}
-        </p>
-      </div>
-
-    </div>
-  </footer>
+  {% include 'website/partials/footer.html' %}
 
   <!-- 
     - #BACK TO TOP

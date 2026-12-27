@@ -10,7 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +28,22 @@ SECRET_KEY = 'django-insecure-lf56fn852=p2ge6vpn!!e20z$j-29kwjyugqw@twb2!p0@dx4k
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1', '3.26.66.75'] + [
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()
+]
+
+# Vercel (and most serverless hosts) terminate HTTPS at a proxy and forward
+# the request to Django as plain HTTP. Without this, Django thinks every
+# request is insecure, which makes the CSRF check on POST forms (the
+# reservation form, the newsletter form) fail with "Forbidden (403)" in
+# production even though the exact same form works fine locally.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Explicitly trust the Vercel domain (and any custom domain set via env var)
+# for CSRF's same-origin check on POST requests.
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+] + [origin.strip() for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
 
 
 # Application definition
@@ -75,11 +93,20 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# Locally (no DATABASE_URL set) this keeps using the same db.sqlite3 file as
+# before — nothing changes for local development.
+#
+# On Vercel, SQLite CANNOT be used for real: the filesystem is temporary and
+# resets on every deployment/cold start, so anything saved by the reservation
+# form, the newsletter form, or the admin panel disappears. Set a
+# DATABASE_URL environment variable in the Vercel project (Settings ->
+# Environment Variables) pointing at a free external Postgres database
+# (Neon, Supabase, or Vercel Postgres all work) to make that data persist.
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 
