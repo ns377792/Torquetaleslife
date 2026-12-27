@@ -455,21 +455,8 @@
         - #TESTIMONIALS
       -->
 
-<<<<<<< HEAD
-      {% if testimonial %}
-      <section class="section testi text-center has-bg-image{% if testimonial.background_media_type == 'video' and testimonial.background_video %} has-media-video{% endif %}"
-        {% if testimonial.background_media_type == "image" and testimonial.background_image %}style="background-image: url('{{ testimonial.background_image.url }}')"{% endif %}
-        aria-label="testimonials">
-        {% if testimonial.background_media_type == "video" and testimonial.background_video %}
-        <video class="img-cover media-video testi-bg-video" autoplay muted loop playsinline preload="metadata"
-          aria-label="Testimonial background">
-          <source src="{{ testimonial.background_video.url }}">
-        </video>
-        {% endif %}
-=======
       {% if testimonials %}
       <section class="section reviews" aria-label="reviews">
->>>>>>> temp-branch
         <div class="container">
           <p class="section-subtitle label-2 text-center">What Riders Say</p>
           <h2 class="section-title headline-1 text-center">Customer Reviews</h2>
@@ -700,8 +687,6 @@
 
           </ul>
 
-<<<<<<< HEAD
-=======
         </div>
       </section>
 
@@ -741,7 +726,6 @@
 
           </div>
 
->>>>>>> temp-branch
         </div>
       </section>
       {% endif %}
@@ -753,109 +737,7 @@
     - #FOOTER
   -->
 
-<<<<<<< HEAD
-  <footer class="footer section has-bg-image text-center"
-    {% if site.footer_background %}style="background-image: url('{{ site.footer_background.url }}')"{% endif %}>
-    <div class="container">
-
-      <div class="footer-top grid-list">
-
-        <div class="footer-brand has-before has-after">
-
-          <a href="#" class="logo">
-            {% if site.logo %}
-            <img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
-            {% else %}
-            <img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" loading="lazy" alt="{{ site.site_name }} home">
-            {% endif %}
-          </a>
-
-          <address class="body-4">
-            {{ site.address }}
-          </address>
-
-          <a href="mailto:{{ site.email }}" class="body-4 contact-link">{{ site.email }}</a>
-          <a href="tel:{{ site.booking_phone_link }}" class="body-4 contact-link">Booking Request : {{ site.booking_phone }}</a>
-
-          <p class="body-4">
-            {{ site.footer_open_hours }}
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
-          </div>
-
-          <p class="title-1">Get News & Offers</p>
-
-          <p class="label-1">
-            {{ site.newsletter_offer_text }}
-          </p>
-
-          <form action="#top" method="post" class="input-wrapper">
-            {% csrf_token %}
-            <input type="hidden" name="form_type" value="newsletter">
-            <div class="icon-wrapper">
-              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-              <input type="email" name="email_address" placeholder="Your email" autocomplete="off" class="input-field" required>
-            </div>
-
-            <button type="submit" class="btn btn-secondary">
-              <span class="text text-1">Subscribe</span>
-              <span class="text text-2" aria-hidden="true">Subscribe</span>
-            </button>
-          </form>
-
-        </div>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="#home" class="label-2 footer-link hover-underline">Home</a>
-          </li>
-
-          <li>
-            <a href="#menu" class="label-2 footer-link hover-underline">Menus</a>
-          </li>
-
-          <li>
-            <a href="#about" class="label-2 footer-link hover-underline">About Us</a>
-          </li>
-
-          <li>
-            <a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a>
-          </li>
-
-          <li>
-            <a href="#reservation" class="label-2 footer-link hover-underline">Contact</a>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          {% for social in social_links %}
-          <li>
-            <a href="{{ social.url }}" target="_blank" class="label-2 footer-link hover-underline">{{ social.name }}</a>
-          </li>
-          {% endfor %}
-
-        </ul>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p class="copyright">
-          {{ site.copyright_text }}
-        </p>
-      </div>
-
-    </div>
-  </footer>
-=======
   {% include 'website/partials/footer.html' %}
->>>>>>> temp-branch
 
   <!-- 
     - #BACK TO TOP

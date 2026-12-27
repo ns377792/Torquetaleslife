@@ -2,11 +2,9 @@ Django==5.1.4
 Pillow>=11.0.0
 psycopg[binary]
 dj-database-url
-<<<<<<< HEAD
 python-dotenv
 whitenoise
-=======
-django-ckeditor
->>>>>>> temp-branch
 dj-database-url
 psycopg2-binary
+
+django-ckeditor

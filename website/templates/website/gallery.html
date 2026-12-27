@@ -44,18 +44,11 @@
         </a>
         <ul class="navbar-list">
           <li class="navbar-item"><a href="{% url 'index' %}#home" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Home</span></a></li>
-<<<<<<< HEAD
-          <li class="navbar-item"><a href="{% url 'index' %}#menu" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Menus</span></a></li>
-          <li class="navbar-item"><a href="{% url 'index' %}#about" class="navbar-link hover-underline"><div class="separator"></div><span class="span">About Us</span></a></li>
-          <li class="navbar-item"><a href="{% url 'gallery' %}" class="navbar-link hover-underline active" aria-current="page"><div class="separator"></div><span class="span">Gallery</span></a></li>
-          <li class="navbar-item"><a href="{% url 'index' %}#reservation" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Contact</span></a></li>
-=======
           <li class="navbar-item"><a href="{% url 'menu' %}" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Menus</span></a></li>
           <li class="navbar-item"><a href="{% url 'about' %}" class="navbar-link hover-underline"><div class="separator"></div><span class="span">About Us</span></a></li>
           <li class="navbar-item"><a href="{% url 'gallery' %}" class="navbar-link hover-underline active" aria-current="page"><div class="separator"></div><span class="span">Gallery</span></a></li>
           <li class="navbar-item"><a href="{% url 'blog' %}" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Blog</span></a></li>
           <li class="navbar-item"><a href="{% url 'contact' %}" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Contact</span></a></li>
->>>>>>> temp-branch
         </ul>
         <div class="text-center">
           <p class="headline-1 navbar-title">Visit Us</p>
@@ -140,30 +133,7 @@
     </section>
   </main>
 
-<<<<<<< HEAD
-  <footer class="gallery-footer text-center">
-    <div class="container">
-      <a href="{% url 'index' %}" class="logo gallery-footer-logo">
-        {% if site.logo %}<img src="{{ site.logo.url }}" width="110" height="110" class="site-logo-img footer-logo-img" alt="{{ site.site_name }} home">{% else %}<img src="{% static 'website/assets/images/torque-tales-logo.jpg' %}" width="110" height="110" class="site-logo-img footer-logo-img" alt="{{ site.site_name }} home">{% endif %}
-      </a>
-      <address class="body-4">{{ site.address }}</address>
-      <a href="mailto:{{ site.email }}" class="body-4 contact-link">{{ site.email }}</a>
-      <a href="tel:{{ site.booking_phone_link }}" class="body-4 contact-link">Booking Request: {{ site.booking_phone }}</a>
-      <ul class="gallery-footer-links">
-        <li><a href="{% url 'index' %}" class="label-2 footer-link hover-underline">Home</a></li>
-        <li><a href="{% url 'index' %}#menu" class="label-2 footer-link hover-underline">Menus</a></li>
-        <li><a href="{% url 'gallery' %}" class="label-2 footer-link hover-underline">Gallery</a></li>
-        <li><a href="{% url 'index' %}#reservation" class="label-2 footer-link hover-underline">Contact</a></li>
-      </ul>
-      <div class="gallery-socials">
-        {% for social in social_links %}<a href="{{ social.url }}" target="_blank" rel="noopener" class="label-2 footer-link hover-underline">{{ social.name }}</a>{% endfor %}
-      </div>
-      <p class="copyright">{{ site.copyright_text }}</p>
-    </div>
-  </footer>
-=======
   {% include 'website/partials/footer.html' %}
->>>>>>> temp-branch
 
   <a href="#top" class="back-top-btn active" aria-label="back to top" data-back-top-btn><ion-icon name="chevron-up" aria-hidden="true"></ion-icon></a>
   <script src="{% static 'website/assets/js/script.js' %}"></script>

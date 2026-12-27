@@ -1,13 +1,10 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
-<<<<<<< HEAD
-=======
 from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.html import strip_tags
 from ckeditor_uploader.fields import RichTextUploadingField
->>>>>>> temp-branch
 
 
 MEDIA_TYPE_CHOICES = [
@@ -77,8 +74,6 @@ class SiteSettings(models.Model):
     footer_open_hours = models.CharField(max_length=100, default="Open : 09:00 am - 01:00 pm")
     newsletter_offer_text = models.CharField(max_length=100, default="Subscribe us & Get 25% Off.")
     copyright_text = models.CharField(max_length=255, default="© 2026 Torque Tales. All Rights Reserved")
-<<<<<<< HEAD
-=======
 
     map_embed_url = models.URLField(
         max_length=500, blank=True,
@@ -99,7 +94,6 @@ class SiteSettings(models.Model):
             "can open it in the Google Maps app."
         ),
     )
->>>>>>> temp-branch
 
     class Meta:
         verbose_name = "Site Setting"
@@ -398,19 +392,6 @@ class MenuItem(models.Model):
         return self.title
 
 
-<<<<<<< HEAD
-class Testimonial(models.Model):
-    text = models.TextField()
-    customer_name = models.CharField(max_length=100)
-    avatar = models.ImageField(upload_to="testimonials/", blank=True, null=True)
-    background_media_type = models.CharField(max_length=10, choices=MEDIA_TYPE_CHOICES, default="image")
-    background_image = models.ImageField(upload_to="testimonials/", blank=True, null=True)
-    background_video = models.FileField(
-        upload_to="testimonials/videos/", blank=True, null=True,
-        validators=[validate_video_upload],
-        help_text="MP4, WebM, or OGG. Maximum size: 50 MB.",
-    )
-=======
 class MenuShowcaseItem(models.Model):
     """A single image + heading + description block on the '/menu/' page.
     Multiple items can be added from the admin. They are displayed in
@@ -420,7 +401,6 @@ class MenuShowcaseItem(models.Model):
     heading = models.CharField(max_length=150)
     description = models.TextField(blank=True)
     image = models.ImageField(upload_to="menu/")
->>>>>>> temp-branch
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 

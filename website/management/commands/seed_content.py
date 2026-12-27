@@ -7,10 +7,7 @@ from django.conf import settings
 from website.models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
     SpecialDish, MenuItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
-<<<<<<< HEAD
-=======
     BlogSection, BlogPost,
->>>>>>> temp-branch
 )
 
 IMG_DIR = Path(settings.BASE_DIR) / "website" / "static" / "website" / "assets" / "images"

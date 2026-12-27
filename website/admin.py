@@ -4,14 +4,9 @@ from django.utils.html import format_html
 
 from .models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
-<<<<<<< HEAD
-    SpecialDish, MenuItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
-    Reservation, NewsletterSubscriber,
-=======
     AboutHighlightSection, OurStorySection, TeamSection, TeamMember,
     SpecialDish, MenuItem, MenuShowcaseItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
     Reservation, NewsletterSubscriber, BlogSection, BlogPost,
->>>>>>> temp-branch
 )
 
 
@@ -196,15 +191,9 @@ class MenuItemAdmin(admin.ModelAdmin):
     image_preview.short_description = "Image"
 
 
-<<<<<<< HEAD
-@admin.register(Testimonial)
-class TestimonialAdmin(MediaToggleAdminMixin, admin.ModelAdmin):
-    list_display = ("order", "customer_name", "background_media_type", "avatar_preview", "is_active")
-=======
 @admin.register(MenuShowcaseItem)
 class MenuShowcaseItemAdmin(admin.ModelAdmin):
     list_display = ("order", "heading", "image_preview", "is_active")
->>>>>>> temp-branch
     list_editable = ("order", "is_active")
     list_display_links = ("heading",)
     ordering = ("order",)
@@ -291,8 +280,6 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
     ordering = ("-subscribed_at",)
 
 
-<<<<<<< HEAD
-=======
 @admin.register(BlogSection)
 class BlogSectionAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
@@ -321,7 +308,6 @@ class BlogPostAdmin(admin.ModelAdmin):
     image_preview.short_description = "Cover"
 
 
->>>>>>> temp-branch
 admin.site.site_header = "Torque Tales Website Administration"
 admin.site.site_title = "Torque Tales Admin"
 admin.site.index_title = "Manage Torque Tales website content"

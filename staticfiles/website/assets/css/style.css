@@ -2157,8 +2157,6 @@ textarea.input-field {
   }
 
 }
-<<<<<<< HEAD
-=======
 
 /**
  * REVIEWS (auto-scrolling marquee)
@@ -2250,4 +2248,3 @@ textarea.input-field {
   .review-card { flex-basis: 280px; padding: 24px; }
   .reviews-track { animation-duration: 32s; }
 }
->>>>>>> temp-branch

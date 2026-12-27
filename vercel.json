@@ -1,15 +1,13 @@
 {
   "version": 2,
   "builds": [
-    {
-      "src": "mysite/wsgi.py",
-      "use": "@vercel/python",
-      "config": {
-        "includeFiles": ["staticfiles/**", "media/**", "website/templates/**"]
-      }
-    }
+    { "src": "website/static/**", "use": "@vercel/static" },
+    { "src": "media/**", "use": "@vercel/static" },
+    { "src": "mysite/wsgi.py", "use": "@vercel/python" }
   ],
   "routes": [
+    { "src": "/static/(.*)", "dest": "/website/static/$1" },
+    { "src": "/media/(.*)", "dest": "/media/$1" },
     { "src": "/(.*)", "dest": "mysite/wsgi.py" }
   ]
 }

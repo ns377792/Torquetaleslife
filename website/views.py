@@ -7,14 +7,9 @@ from django.urls import reverse
 
 from .models import (
     SiteSettings, HeroSlide, ServiceCard, ServiceSection, AboutSection,
-<<<<<<< HEAD
-    SpecialDish, MenuItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
-    Reservation, NewsletterSubscriber,
-=======
     AboutHighlightSection, OurStorySection, TeamSection, TeamMember,
     SpecialDish, MenuItem, MenuShowcaseItem, Testimonial, Feature, Event, GalleryItem, SocialLink,
     Reservation, NewsletterSubscriber, BlogSection, BlogPost,
->>>>>>> temp-branch
 )
 
 
@@ -102,8 +97,6 @@ def gallery(request):
         "social_links": SocialLink.objects.filter(is_active=True),
     }
     return render(request, "website/gallery.html", context)
-<<<<<<< HEAD
-=======
 
 
 def menu(request):
@@ -165,4 +158,3 @@ def reservation_thank_you(request):
         "reservation_date": request.GET.get("date", "").strip(),
         "reservation_time": request.GET.get("time", "").strip(),
     })
->>>>>>> temp-branch
